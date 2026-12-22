@@ -208,6 +208,87 @@ class AppTypography {
   static TextStyle get labelMedium => textTheme().labelMedium!;
   static TextStyle get labelSmall => textTheme().labelSmall!;
 
+  // ===========================================================================
+  // DATE2 / FOUNDATION — MASTER TYPE SCALE (Date2_Screens_Gallery.pdf)
+  // PP Mori Regular & Semibold with robust high-legibility sans fallbacks
+  // ===========================================================================
+  /// Display: 40 / 44 ("A little closer.")
+  static TextStyle get display => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 40,
+        height: 44 / 40,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.0,
+        color: AppColors.ink,
+      );
+
+  /// Heading 1: 32 / 36 ("Make it a date.")
+  static TextStyle get heading1 => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 32,
+        height: 36 / 32,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.8,
+        color: AppColors.ink,
+      );
+
+  /// Heading 2: 24 / 30 ("Find your kind of people.")
+  static TextStyle get heading2 => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 24,
+        height: 30 / 24,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.5,
+        color: AppColors.ink,
+      );
+
+  /// Title: 20 / 26 ("New match")
+  static TextStyle get title => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 20,
+        height: 26 / 20,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.3,
+        color: AppColors.ink,
+      );
+
+  /// Body: 16 / 24 ("You both saved live music.")
+  static TextStyle get body => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 16,
+        height: 24 / 16,
+        fontWeight: FontWeight.w400,
+        letterSpacing: -0.2,
+        color: AppColors.ink,
+      );
+
+  /// Label: 14 / 20 ("Continue")
+  static TextStyle get label => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 14,
+        height: 20 / 14,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.1,
+        color: AppColors.ink,
+      );
+
+  /// Caption: 12 / 16 ("Face scan verified")
+  static TextStyle get caption => const TextStyle(
+        fontFamily: 'PP Mori',
+        fontFamilyFallback: sansFallbacks,
+        fontSize: 12,
+        height: 16 / 12,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.0,
+        color: AppColors.slate,
+      );
+
   /// Crisp wordmark styling aligned with Glanceable header typography
   static TextStyle brandWordmark({
     double fontSize = 28,

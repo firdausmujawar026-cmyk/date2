@@ -143,84 +143,10 @@ class WelcomeScreen extends ConsumerWidget {
                         // LOWER SF PATTERN: Coral Comfort Pill + Link Coin (Screen 2 Pattern)
                         const SfWelcomeBottomBadgesPattern(),
 
-                        // Trust & Feature Highlights (fills viewport on tall devices >= 680px)
-                        if (constraints.maxHeight >= 680) ...[
-                          const SizedBox(height: 16),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.surfaceVariantDark.withValues(alpha: 0.5)
-                                  : Colors.white.withValues(alpha: 0.7),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: isDark
-                                    ? AppColors.borderDark
-                                    : const Color(0xFFEFE9E2),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                _buildPillarBadge(
-                                  icon: Icons.verified_user_rounded,
-                                  color: const Color(0xFF28745C),
-                                  label: '100% Verified',
-                                  isDark: isDark,
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 28,
-                                  color: isDark
-                                      ? AppColors.borderDark
-                                      : const Color(0xFFEFE9E2),
-                                ),
-                                _buildPillarBadge(
-                                  icon: Icons.favorite_rounded,
-                                  color: const Color(0xFFFF5C38),
-                                  label: 'Affirming Spaces',
-                                  isDark: isDark,
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 28,
-                                  color: isDark
-                                      ? AppColors.borderDark
-                                      : const Color(0xFFEFE9E2),
-                                ),
-                                _buildPillarBadge(
-                                  icon: Icons.shield_rounded,
-                                  color: const Color(0xFF1A5EDB),
-                                  label: 'Safety Escrow',
-                                  isDark: isDark,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-
                         // Dynamic spacer pushes the action controls to the bottom
                         const Spacer(),
 
-                        SizedBox(height: constraints.maxHeight >= 680 ? 20 : 8),
-
-                        // Terms & Privacy Note (matching reference footer)
-                        Center(
-                          child: Text(
-                            'By continuing, you accept our Terms of Service & Affirming Guidelines.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'SF Pro',
-                              fontSize: 11.5,
-                              color: isDark
-                                  ? AppColors.textTertiaryDark
-                                  : const Color(0xFF8E8E93),
-                              height: 1.35,
-                            ),
-                          ),
-                        ),
-
-                        SizedBox(height: constraints.maxHeight >= 680 ? 14 : 8),
+                        const SizedBox(height: 24),
 
                         // BOTTOM: Primary Action CTA (Black Stadium Pill)
                         PrimaryButton(
@@ -229,7 +155,7 @@ class WelcomeScreen extends ConsumerWidget {
                           onPressed: () => _handlePrimaryAction(context, ref),
                         ),
 
-                        SizedBox(height: constraints.maxHeight >= 680 ? 14 : 8),
+                        const SizedBox(height: 16),
 
                         // Secondary CTA: "Already a member? Log In"
                         Row(
@@ -294,39 +220,6 @@ class WelcomeScreen extends ConsumerWidget {
           },
         ),
       ),
-    );
-  }
-
-  Widget _buildPillarBadge({
-    required IconData icon,
-    required Color color,
-    required String label,
-    required bool isDark,
-  }) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.12),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: color, size: 20),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          style: TextStyle(
-            fontFamily: 'SF Pro',
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            color: isDark ? AppColors.textPrimaryDark : const Color(0xFF2C2C2E),
-            letterSpacing: -0.2,
-          ),
-        ),
-      ],
     );
   }
 }
