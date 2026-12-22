@@ -10,6 +10,60 @@ class AppColors {
   AppColors._();
 
   // ===========================================================================
+  // DATE2 / FOUNDATION — MASTER DESIGN TOKENS (Date2_Screens_Gallery.pdf)
+  // ===========================================================================
+  // Palette primitives
+  static const Color ink = Color(0xFF1C2134);
+  static const Color inkBorder = Color(0xFF2A304A);
+  static const Color paper = Color(0xFFFBFBFB);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color mist = Color(0xFFE8F4F8);
+  static const Color sky = Color(0xFFD6EEF8);
+  static const Color skyBorder = Color(0xFFB8DDF0);
+  static const Color slate = Color(0xFF505A78);
+  static const Color muted = Color(0xFF6B6D80);
+  static const Color onInkMuted = Color(0xFFE8EAF0);
+  static const Color lilac = Color(0xFFC6A0FF);
+  static const Color aqua = Color(0xFF7DE8E8);
+  static const Color pink = Color(0xFFEE78A4);
+  static const Color peach = Color(0xFFF8A46A);
+  static const Color teal = Color(0xFF2ED8C8);
+  static const Color warmPaper = Color(0xFFF6F6F3);
+
+  // Semantic color roles in the app
+  /// Match: Teal (#2ED8C8) / Aqua (#7DE8E8)
+  static const Color matchTeal = teal;
+  static const Color matchAqua = aqua;
+
+  /// Conversation: Lilac (#C6A0FF) / Pink (#EE78A4)
+  static const Color conversationLilac = lilac;
+  static const Color conversationPink = pink;
+
+  /// Games: Peach (#F8A46A) / Lilac (#C6A0FF)
+  static const Color gamesPeach = peach;
+  static const Color gamesLilac = lilac;
+
+  /// Date Planner: Mist (#E8F4F8) / Sky (#D6EEF8)
+  static const Color datePlannerMist = mist;
+  static const Color datePlannerSky = sky;
+
+  /// Signature Electric Lime action accent (Date2 Foundation Screens)
+  static const Color limeAccent = Color(0xFFD4F938);
+  static const Color limeBorder = Color(0xFF1C2134);
+
+  /// Secondary soft lilac button surface & purple text
+  static const Color lilacSurface = Color(0xFFEDE8FF);
+  static const Color lilacText = Color(0xFF4A3AFF);
+  static const Color brandPurple = Color(0xFF5000F4);
+
+  /// Warm porcelain canvas from Figma screens
+  static const Color canvasWarm = Color(0xFFFAF7F2);
+
+  // Accessibility Rule:
+  // - Text on accents uses Ink (#1C2134).
+  // - Primary actions use White on Ink (#FFFFFF on #1C2134).
+
+  // ===========================================================================
   // FIGMA FOUNDATIONS (00 · date2 foundations.pdf)
   // ===========================================================================
   /// #302436: Deep rich ink for headings and primary dark text
@@ -63,8 +117,8 @@ class AppColors {
   // ===========================================================================
   // 1. PRIMARY BRAND INK FAMILY
   // ===========================================================================
-  /// Primary brand ink, light-mode CTAs, dark section blocks & active ink
-  static const Color primary = sfCharcoal;
+  /// Primary brand ink, light-mode CTAs, dark section blocks & active ink (#1C2134)
+  static const Color primary = ink;
 
   /// --brand--encre-900: Deepest ink for pressed states & dark-mode scaffold canvas
   static const Color encreDeep = Color(0xFF0E1018);

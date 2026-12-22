@@ -10,6 +10,7 @@ class SecondaryButton extends StatelessWidget {
   final Color? textColor;
   final Color? borderColor;
   final Color? backgroundColor;
+  final BorderRadius? borderRadius;
 
   const SecondaryButton({
     super.key,
@@ -20,14 +21,24 @@ class SecondaryButton extends StatelessWidget {
     this.textColor,
     this.borderColor,
     this.backgroundColor,
+    this.borderRadius,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final Color resolvedFg =
-        textColor ?? (isDark ? AppColors.textPrimaryDark : AppColors.textPrimary);
+
+    final Color defaultBg =
+        isDark ? const Color(0xFF252940) : AppColors.lilacSurface;
+    final Color defaultFg = isDark ? Colors.white : AppColors.lilacText;
+    final Color resolvedBg = backgroundColor ?? defaultBg;
+    final Color resolvedFg = textColor ?? defaultFg;
+    final BorderSide resolvedSide = borderColor != null
+        ? BorderSide(color: borderColor!, width: 1.2)
+        : (isDark
+            ? const BorderSide(color: AppColors.borderDark, width: 1.2)
+            : BorderSide.none);
 
     final Widget content = Row(
       mainAxisSize: isFullWidth ? MainAxisSize.max : MainAxisSize.min,
@@ -47,7 +58,7 @@ class SecondaryButton extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelLarge?.copyWith(
               color: resolvedFg,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
               fontSize: 15,
             ),
           ),
@@ -61,15 +72,10 @@ class SecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          backgroundColor:
-              backgroundColor ?? (isDark ? Colors.transparent : AppColors.surface),
-          side: BorderSide(
-            color: borderColor ??
-                (isDark ? AppColors.borderDark : AppColors.borderWarm),
-            width: 1.2,
-          ),
+          backgroundColor: resolvedBg,
+          side: resolvedSide,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: borderRadius ?? BorderRadius.circular(28),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 20),
         ),

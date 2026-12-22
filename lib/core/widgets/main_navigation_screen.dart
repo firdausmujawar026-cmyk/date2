@@ -250,7 +250,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                       // 1. Feed (Home)
                       _buildNavItem(
                         index: 0,
-                        icon: Icons.home_rounded,
+                        icon: Icons.home_outlined,
+                        activeIcon: Icons.home_rounded,
                         label: 'Feed',
                         isActive: safeIndex == 0,
                         activeColor: const Color(0xFFFF2D55),
@@ -261,6 +262,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                       _buildNavItem(
                         index: 1,
                         icon: Icons.smart_display_outlined,
+                        activeIcon: Icons.smart_display_rounded,
                         label: 'Stream',
                         isActive: safeIndex == 1,
                         activeColor: const Color(0xFFFF2D55),
@@ -277,7 +279,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                         activeIcon: Icons.style_rounded,
                         label: 'Match',
                         isActive: safeIndex == 2,
-                        activeColor: const Color(0xFF141416),
+                        activeColor: const Color(0xFFFF2D55),
                         onTap: () => _onTabSelected(2),
                       ),
 
@@ -288,7 +290,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                         activeIcon: Icons.person_rounded,
                         label: 'Profile',
                         isActive: safeIndex == 4,
-                        activeColor: const Color(0xFF141416),
+                        activeColor: const Color(0xFFFF2D55),
                         onTap: () => _onTabSelected(4),
                       ),
                     ],

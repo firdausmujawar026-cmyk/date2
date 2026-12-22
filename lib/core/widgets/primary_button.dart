@@ -12,6 +12,7 @@ class PrimaryButton extends StatelessWidget {
   final bool isFullWidth;
   final Color? backgroundColor;
   final Color? textColor;
+  final BorderRadius? borderRadius;
 
   const PrimaryButton({
     super.key,
@@ -22,6 +23,7 @@ class PrimaryButton extends StatelessWidget {
     this.isFullWidth = true,
     this.backgroundColor,
     this.textColor,
+    this.borderRadius,
   });
 
   @override
@@ -30,17 +32,22 @@ class PrimaryButton extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final Color defaultBg = isDark ? AppColors.accent : AppColors.sfCharcoal;
-    final Color defaultFg = isDark ? AppColors.encreDeep : Colors.white;
+    final Color defaultBg =
+        isDark ? const Color(0xFF5B36D6) : AppColors.limeAccent;
+    final Color defaultFg = isDark ? Colors.white : AppColors.ink;
     final Color resolvedBg = backgroundColor ?? defaultBg;
     final Color resolvedFg = textColor ??
         (backgroundColor != null
             ? (backgroundColor!.computeLuminance() > 0.5
-                ? AppColors.sfCharcoal
+                ? AppColors.ink
                 : Colors.white)
             : defaultFg);
     final Color disabledFg =
         isDark ? AppColors.textTertiaryDark : AppColors.textTertiary;
+
+    final bool hasShadow = !isDark &&
+        (backgroundColor == null || backgroundColor == AppColors.limeAccent);
+    final BorderRadius radius = borderRadius ?? BorderRadius.circular(28);
 
     final Widget content = Row(
       mainAxisSize: isFullWidth ? MainAxisSize.max : MainAxisSize.min,
@@ -79,18 +86,34 @@ class PrimaryButton extends StatelessWidget {
       ],
     );
 
-    return SizedBox(
+    return Container(
       width: isFullWidth ? double.infinity : null,
       height: 54,
+      decoration: hasShadow
+          ? BoxDecoration(
+              borderRadius: radius,
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColors.ink,
+                  offset: Offset(0, 3.5),
+                  blurRadius: 0,
+                ),
+              ],
+            )
+          : null,
       child: ElevatedButton(
         onPressed: isEnabled ? onPressed : null,
         style: ElevatedButton.styleFrom(
           elevation: 0,
           backgroundColor: resolvedBg,
+          foregroundColor: resolvedFg,
+          side: hasShadow
+              ? const BorderSide(color: AppColors.ink, width: 2.0)
+              : null,
           disabledBackgroundColor:
               isDark ? AppColors.surfaceMutedDark : AppColors.surfaceMuted,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: radius,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 22),
         ),
